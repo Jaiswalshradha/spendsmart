@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>SpendSmart</title>
+</head>
+
+<body>
+
+    <h1>SpendSmart</h1>
+    <section class="collect-data">
+        <div class="container">
+            <form id="transactionForm">
+
+                <label for="spendDescription">Description</label>
+                <input type="text" id="spendDescription" name="Description" placeholder="Describe Transaction" required>
+
+                <label for="spendAmount">Amount</label>
+                <input type="number" id="spendAmount" name="Amount" placeholder="Enter the Amount" required>
+
+                <label for="Type">Types</label>
+                <select name="Type" id="amountType">
+                    <option value="Income">Income</option>
+                    <option value="Expense">Expense</option>
+                </select>
+
+                <button type="submit">
+                    Add Transaction
+                </button>
+            </form>
+        </div>
+    </section>
+    <section class="show-data">
+        <div class="container">
+            <h2>Transactions</h2>
+            <div id="transactionList">No Transactions Yet</div>
+        </div>
+    </section>
+    <script src="script/app.js"></script>
+</body>
+
+</html>
