@@ -9,26 +9,60 @@ const typeInput = document.getElementById("amountType");
 
 const transactionList = document.getElementById("transactionList")
 
+const incomeAmount = document.getElementById("incomeAmount");
+
+const expenseAmount = document.getElementById("expenseAmount");
+
+const balanceAmount = document.getElementById("balanceAmount");
+
 //delete function
-function deleteTransaction(id){
+function deleteTransaction(id) {
     transactions = transactions.filter(
-        function(transaction){
-            return transaction.id !== id; 
+        function (transaction) {
+            return transaction.id !== id;
         }
     );
     renderTransactions();
+        updateSummary();
+
 }
 
 // filter() is a built-in JavaScript method.
 // It expects: array.filter(someFunction)
 
+function updateSummary() {
+   
+const income = transactions
+    .filter(function (transaction) {
+        return transaction.type === "Income";
+    })
+    .reduce(function (total, transaction) {
+        return total + transaction.amount;
+    }, 0);
+
+const expense = transactions
+    .filter(function (transaction) {
+        return transaction.type === "Expense";
+    })
+    .reduce(function (total, transaction) {
+        return total + transaction.amount;
+    }, 0);
+
+const balance = income - expense;
+
+
+ incomeAmount.textContent = `₹${income}`;
+    expenseAmount.textContent = `₹${expense}`;
+    balanceAmount.textContent = `₹${balance}`;
+}
+
 //Create Render Function
 function renderTransactions() {
     transactionList.innerHTML = "";
     transactions.forEach(function (transaction, index) {
-        const transactionHTML = 
-        `<div>
-        <span>${index+1}</span>
+        const transactionHTML =
+            `<div>
+        <span>${index + 1}</span>
         <h4>Description: ${transaction.description}</h4>
         <p>Amount: ₹${transaction.amount}</p>
         <p>Transaction Type: ${transaction.type}</p>
@@ -67,13 +101,11 @@ transactionForm.addEventListener(
 
         transactions.push(transaction);
         renderTransactions();
+        updateSummary();
         //clean form
         descriptionInput.value = "";
         amountInput.value = "";
         typeInput.value = "Income";
-
-        console.log(transactions);
-
     }
 );
 
