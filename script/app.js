@@ -22,36 +22,39 @@ function deleteTransaction(id) {
             return transaction.id !== id;
         }
     );
+    saveTransactions();
     renderTransactions();
-        updateSummary();
+    updateSummary();
 
 }
 
 // filter() is a built-in JavaScript method.
-// It expects: array.filter(someFunction)
+// It expects: array.filter(someFunction): filter() needs a function to tell it which items to keep.
 
+
+//summary
 function updateSummary() {
-   
-const income = transactions
-    .filter(function (transaction) {
-        return transaction.type === "Income";
-    })
-    .reduce(function (total, transaction) {
-        return total + transaction.amount;
-    }, 0);
 
-const expense = transactions
-    .filter(function (transaction) {
-        return transaction.type === "Expense";
-    })
-    .reduce(function (total, transaction) {
-        return total + transaction.amount;
-    }, 0);
+    const income = transactions
+        .filter(function (transaction) {
+            return transaction.type === "Income";
+        })
+        .reduce(function (total, transaction) {
+            return total + transaction.amount;
+        }, 0);
 
-const balance = income - expense;
+    const expense = transactions
+        .filter(function (transaction) {
+            return transaction.type === "Expense";
+        })
+        .reduce(function (total, transaction) {
+            return total + transaction.amount;
+        }, 0);
+
+    const balance = income - expense;
 
 
- incomeAmount.textContent = `₹${income}`;
+    incomeAmount.textContent = `₹${income}`;
     expenseAmount.textContent = `₹${expense}`;
     balanceAmount.textContent = `₹${balance}`;
 }
@@ -100,6 +103,7 @@ transactionForm.addEventListener(
         };
 
         transactions.push(transaction);
+        saveTransactions();
         renderTransactions();
         updateSummary();
         //clean form
@@ -109,3 +113,23 @@ transactionForm.addEventListener(
     }
 );
 
+//localStorage
+function saveTransactions() {
+    localStorage.setItem(
+        "transactions",
+        JSON.stringify(transactions)
+    );
+}
+
+// Load Data On Startup
+function loadTransactions() {
+    const savedTransactions = localStorage.getItem("transactions");
+
+    if(savedTransactions){
+        transactions = JSON.parse(savedTransactions);
+    }
+}
+
+loadTransactions();
+renderTransactions();
+updateSummary();
