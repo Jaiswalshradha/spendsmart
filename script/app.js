@@ -123,8 +123,16 @@ function renderTransactions() {
     transactionList.innerHTML = "";
 
     const searchTerm = searchInput.value.toLowerCase();
+    
+    transactions
+    
+    .filter(function(transaction){
+        return transaction.description
+        .toLowerCase()
+        .includes(searchTerm);
+    })
 
-    transactions.forEach(function (transaction, index) {
+    .forEach(function (transaction, index) {
 
         const transactionHTML = `
             <div>
@@ -193,6 +201,14 @@ transactionForm.addEventListener(
         );
 
         clearForm();
+    }
+);
+
+// Listen For Typing
+searchInput.addEventListener(
+    "input",
+    function(){
+        renderTransactions();
     }
 );
 

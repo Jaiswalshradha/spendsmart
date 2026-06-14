@@ -28,12 +28,6 @@
         </div>
     </nav>
 
-
-
-
-
-
-
     <section class="collect-data">
         <div class="container">
             <h2 class="title">Add New Transaction</h2>
@@ -64,50 +58,63 @@
 
     <section class="summary-section">
         <div class="container summary">
-            <h2>Summary</h2>
+            <h2 class="title">Summary</h2>
             <div class="card-wrap">
                 <div class="summary-card income">
-                <div class="left">
-                    <div class="icon"><svg class="w-[48px] h-[48px] text-gray-800 dark:text-white" aria-hidden="true"
-                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                            d="M12 6v13m0-13 4 4m-4-4-4 4" />
-                    </svg></div>
-                </div>
-                <div class="right">
-                    <p>Total Income</p>
-                    <h3 id="incomeAmount">₹0</h3>
-                </div>
-
-            </div>
-
-            <div class="summary-card expense">
-                 <div class="left">
-                    <div class="icon"><svg class="w-[48px] h-[48px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 19V5m0 14-4-4m4 4 4-4"/>
-</svg></div>
+                    <div class="left">
+                        <div class="icon"><svg class="w-[48px] h-[48px] text-gray-800 dark:text-white"
+                                aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                                viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="1.5" d="M12 6v13m0-13 4 4m-4-4-4 4" />
+                            </svg></div>
+                    </div>
+                    <div class="right">
+                        <p>Total Income</p>
+                        <h3 id="incomeAmount">₹0</h3>
+                        <p class="light-grey">All time income</p>
+                    </div>
 
                 </div>
-                <div class="right">
-                    <p>Expense</p>
-                    <h3 id="expenseAmount">₹0</h3>
+
+                <div class="summary-card expense">
+                    <div class="left">
+                        <div class="icon"><svg class="w-[48px] h-[48px] text-gray-800 dark:text-white"
+                                aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                                viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="1.5" d="M12 19V5m0 14-4-4m4 4 4-4" />
+                            </svg></div>
+
+                    </div>
+                    <div class="right">
+                        <p>Expense</p>
+                        <h3 id="expenseAmount">₹0</h3>
+                        <p class="light-grey">All time expenses</p>
+
+                    </div>
                 </div>
-            </div>
 
-            <div class="summary-card balance">
+                <div class="summary-card balance">
 
-                <div class="left">
-                   <div class="icon"><svg class="w-[48px] h-[48px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8H5m12 0a1 1 0 0 1 1 1v2.6M17 8l-4-4M5 8a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.6M5 8l4-4 4 4m6 4h-4a2 2 0 1 0 0 4h4a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1Z"/>
-</svg></div>
+                    <div class="left">
+                        <div class="icon"><svg class="w-[48px] h-[48px] text-gray-800 dark:text-white"
+                                aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                                viewBox="0 0 24 24">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="1.5"
+                                    d="M17 8H5m12 0a1 1 0 0 1 1 1v2.6M17 8l-4-4M5 8a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.6M5 8l4-4 4 4m6 4h-4a2 2 0 1 0 0 4h4a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1Z" />
+                            </svg></div>
+
+                    </div>
+                    <div class="right">
+                        <p>Balance</p>
+                        <h3 id="balanceAmount">₹0</h3>
+                        <p class="light-grey">Current Balance</p>
+
+                    </div>
 
                 </div>
-                <div class="right">
-                    <p>Balance</p>
-                    <h3 id="balanceAmount">₹0</h3>
-                </div>
-
-            </div>
             </div>
 
         </div>
@@ -115,8 +122,17 @@
 
     <section class="show-data">
         <div class="container">
-            <input type="text" id="searchInput" placeholder="Search transactions...">
-            <h2>Transactions</h2>
+            <h2 class="title">Transactions</h2>
+            <div class="search-filter-wrap">
+                <input type="text" id="searchInput" placeholder="Search transactions...">
+
+                <select id="filterType">
+                    <option value="All">All</option>
+                    <option value="Income">Income</option>
+                    <option value="Expense">Expense</option>
+                </select>
+            </div>
+            
             <div id="transactionList">No Transactions Yet</div>
         </div>
 

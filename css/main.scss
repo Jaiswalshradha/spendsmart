@@ -2,7 +2,7 @@
    GLOBALS / RESET
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 /* ==========================================================================
    ROOT TOKENS
@@ -19,10 +19,10 @@
   --white: #ffffff;
   --black: #000000;
 
-  --color-border: #e5e7eb;
+  --color-border: #e0e0e1;
 
   /* Typography */
-  --font-primary: "Poppins", sans-serif;
+  --font-primary: "Inter", sans-serif;
 
   --fw-light: 300;
   --fw-regular: 400;
@@ -34,12 +34,12 @@
   /* Fluid Font Sizes */
   --fs-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
   --fs-sm: clamp(0.875rem, 0.84rem + 0.2vw, 1rem);
-  --fs-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --fs-base: clamp(1rem, 0.95rem + 0.25vw, 1.8rem);
   --fs-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
   --fs-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
   --fs-2xl: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
   --fs-3xl: clamp(2.25rem, 1.9rem + 1.5vw, 3.5rem);
-  --fs-4xl: clamp(3rem, 2.5rem + 2vw, 5rem);
+  --fs-4xl: clamp(2.3rem, 2rem + 1.5vw, 4rem);
 
   /* Line Heights */
   --lh-tight: 1.1;
@@ -185,7 +185,7 @@ h6 {
 
 p {
   color: var(--color-text-light);
-  max-width: 70ch;
+  // max-width: 70ch;
   text-wrap: pretty;
 }
 
@@ -237,25 +237,19 @@ select:focus {
    BUTTONS
    ========================================================================== */
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-
-  padding: 0.875rem 1.5rem;
-
-  border-radius: var(--radius-md);
-
+.cta {
+  padding: 15px 40px;
+  background: var(--color-primary-dark);
+  color: var(--white);
+  display: block;
+  margin: 0 auto;
+  border-radius: var(--border-radius-input);
+  margin-top: 2.5rem;
   font-weight: var(--fw-medium);
-
-  background: var(--color-primary);
-  color: #fff;
-
   transition: var(--transition);
 
   &:hover {
-    background: var(--color-primary-dark);
+    background: var(--color-primary);
   }
 }
 
@@ -386,12 +380,17 @@ nav {
 .title {
   text-align: center;
   text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+input, select{
+  border: 2px solid var(--color-border);
+  border-radius: var(--border-radius-input);
 }
 
 .collect-data {
 
   .container {
-    padding: 3rem;
+    padding: 4rem;
     background: var(--white);
     margin-top: clamp(2rem, 8vw, 4rem);
     border-radius: var(--border-radius-box);
@@ -410,79 +409,119 @@ nav {
         input,
         select {
           margin-top: 5px;
-          border-radius: var(--border-radius-input);
         }
       }
     }
-    #transactionForm{
-      margin-top: 2.5rem;
-    }
+
   }
 }
 
-.summary-section{
-  .card-wrap{
+.summary-section {
+  .card-wrap {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 2rem;
   }
-  .summary-card{
+
+  .summary-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-radius: var(--border-radius-box);
-    padding: 3rem;
-    .left{
-      width: 20%;
-      
-      svg{
+    padding: 4rem;
+    box-shadow: var(--box-shadow);
+    .left {
+      width: 25%;
+
+      svg {
         width: 100px;
         height: 100px;
         padding: 20px 15px;
         border-radius: 100%;
-        background: #def6e5;
         display: flex;
         align-items: center;
         justify-content: center;
       }
     }
-    .right{
-      width: 80%;
-      
-      p{
-        font-weight: 500;
+
+    .right {
+      width: 65%;
+
+      p {
+        font-weight: 600;
         color: var(--black);
+      }
+
+      .light-grey {
+        color: var(--color-text-light);
+      }
+
+      h3 {
+        margin: 15px 0;
+        font-size: var(--fs-4xl);
       }
     }
   }
-  .income{
+  
+  .income {
     background: #f7fef9;
-    border: 1px solid #c7e3d0;
-    svg{
+    border: 2px solid #c7e3d0;
+    
+    svg {
+      background: #def6e5;
       color: #18a740;
     }
-    #incomeAmount{
+    
+    #incomeAmount {
       color: #18a740;
     }
   }
-  .expense{
-    background: red;
+  
+  .expense {
+    background: #fff9f9;
+    border: 2px solid #fcd6d7;
+    
+    svg {
+      color: #e63738;
+      background: #fee5e6;
+    }
+  
+    #expenseAmount {
+      color: #e63738;
+    }
   }
-  .balance{
-    background: var(--color-primary);
+  .balance {
+    background: #f9fafe;
+    border: 2px solid #ccd3f7;
+    
+    svg {
+      color: #0c2dd7;
+      background: #e5eafd;
+    }
+  
+    #balanceAmount {
+      color: #0c2dd7;
+    }
   }
+
 }
 
-
-.cta{
-  padding: 15px 40px;
-  background: var(--color-primary-dark);
-  color: var(--white);
-  display: block;
-  margin: 0 auto;
-  border-radius: var(--border-radius-input);
-  margin-top: 2.5rem;
-  &:hover{
-    background: var(--color-primary);
+.show-data{
+  .container{
+    background: var(--white);
+    border-radius: var(--border-radius-box);
+    box-shadow: var(--box-shadow);
+    padding: 4rem;
+    .search-filter-wrap{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      input{
+        width: 30%;
+      } 
+      select{
+        width: 20%;
+      }
+    }
   }
 }
