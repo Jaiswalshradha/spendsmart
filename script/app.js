@@ -1,38 +1,95 @@
+/* ==========================
+   Application State
+========================== */
+
 // Stores all transactions
 let transactions = [];
-//JS now has a reference to your HTML form.
+
+/* ==========================
+   DOM Elements
+========================== */
+
 const transactionForm = document.getElementById("transactionForm");
 
 const descriptionInput = document.getElementById("spendDescription");
 const amountInput = document.getElementById("spendAmount");
 const typeInput = document.getElementById("amountType");
 
-const transactionList = document.getElementById("transactionList")
+const transactionList = document.getElementById("transactionList");
 
 const incomeAmount = document.getElementById("incomeAmount");
-
 const expenseAmount = document.getElementById("expenseAmount");
-
 const balanceAmount = document.getElementById("balanceAmount");
 
-//delete function
-function deleteTransaction(id) {
-    transactions = transactions.filter(
-        function (transaction) {
-            return transaction.id !== id;
-        }
+const searchInput = document.getElementById("searchInput");
+
+/* ==========================
+   Storage Functions
+========================== */
+
+// Save transactions to localStorage
+function saveTransactions() {
+    localStorage.setItem(
+        "transactions",
+        JSON.stringify(transactions)
     );
+}
+
+// Load transactions from localStorage
+function loadTransactions() {
+    const savedTransactions =
+        localStorage.getItem("transactions");
+
+    if (savedTransactions) {
+        transactions = JSON.parse(savedTransactions);
+    }
+}
+
+/* ==========================
+   Transaction Functions
+========================== */
+
+// Add a new transaction
+function addTransaction(description, amount, type) {
+    const transaction = {
+        id: Date.now(),
+        description,
+        amount,
+        type
+    };
+
+    transactions.push(transaction);
+
     saveTransactions();
     renderTransactions();
     updateSummary();
-
 }
 
-// filter() is a built-in JavaScript method.
-// It expects: array.filter(someFunction): filter() needs a function to tell it which items to keep.
+// Delete a transaction
+function deleteTransaction(id) {
+    transactions = transactions.filter(function (transaction) {
+        return transaction.id !== id;
+    });
 
+    saveTransactions();
+    renderTransactions();
+    updateSummary();
+}
 
-//summary
+/*
+filter() is a built-in JavaScript method.
+
+array.filter(callback)
+
+The callback should return:
+true  → keep item
+false → remove item
+*/
+
+/* ==========================
+   Summary Functions
+========================== */
+
 function updateSummary() {
 
     const income = transactions
@@ -53,82 +110,95 @@ function updateSummary() {
 
     const balance = income - expense;
 
-
     incomeAmount.textContent = `₹${income}`;
     expenseAmount.textContent = `₹${expense}`;
     balanceAmount.textContent = `₹${balance}`;
 }
 
-//Create Render Function
+/* ==========================
+   Render Functions
+========================== */
+
 function renderTransactions() {
     transactionList.innerHTML = "";
+
+    const searchTerm = searchInput.value.toLowerCase();
+
     transactions.forEach(function (transaction, index) {
-        const transactionHTML =
-            `<div>
-        <span>${index + 1}</span>
-        <h4>Description: ${transaction.description}</h4>
-        <p>Amount: ₹${transaction.amount}</p>
-        <p>Transaction Type: ${transaction.type}</p>
-         <button onclick="deleteTransaction(${transaction.id})">
-            Delete
-        </button>
-        </div>`;
+
+        const transactionHTML = `
+            <div>
+                <span>${index + 1}</span>
+
+                <h4>
+                    Description:
+                    ${transaction.description}
+                </h4>
+
+                <p>
+                    Amount:
+                    ₹${transaction.amount}
+                </p>
+
+                <p>
+                    Transaction Type:
+                    ${transaction.type}
+                </p>
+
+                <button
+                    onclick="deleteTransaction(${transaction.id})">
+                    Delete
+                </button>
+            </div>
+        `;
 
         transactionList.innerHTML += transactionHTML;
     });
 }
 
+/* ==========================
+   Form Functions
+========================== */
+
+function clearForm() {
+    descriptionInput.value = "";
+    amountInput.value = "";
+    typeInput.value = "Income";
+}
+
+/* ==========================
+   Event Listeners
+========================== */
+
 transactionForm.addEventListener(
     "submit",
     function (event) {
-        //normally -Click Submit->Page Refreshes->All JS Data Lost
-        event.preventDefault();  //stops the refresh.
 
-        const description = descriptionInput.value;
-        const amount = Number(amountInput.value);
-        const type = typeInput.value;
+        // Prevent page refresh
+        event.preventDefault();
 
-        // const transaction = {
-        //     id: Date.now(),
-        //     description: description,
-        //     amount: amount,
-        //     type: type
-        // };
-        // can also be return as below as key and value names are same
-        const transaction = {
-            id: Date.now(),
+        const description =
+            descriptionInput.value;
+
+        const amount =
+            Number(amountInput.value);
+
+        const type =
+            typeInput.value;
+
+        addTransaction(
             description,
             amount,
             type
-        };
+        );
 
-        transactions.push(transaction);
-        saveTransactions();
-        renderTransactions();
-        updateSummary();
-        //clean form
-        descriptionInput.value = "";
-        amountInput.value = "";
-        typeInput.value = "Income";
+        clearForm();
     }
 );
 
-//localStorage
-function saveTransactions() {
-    localStorage.setItem(
-        "transactions",
-        JSON.stringify(transactions)
-    );
-}
-
-// Load Data On Startup
-function loadTransactions() {
-    const savedTransactions = localStorage.getItem("transactions");
-
-    if(savedTransactions){
-        transactions = JSON.parse(savedTransactions);
-    }
-}
+/* ==========================
+   App Initialization
+========================== */
 
 loadTransactions();
 renderTransactions();

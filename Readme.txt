@@ -1,3 +1,19 @@
+TODO:
+
+✅ Add Transaction
+
+✅ Display Transactions
+
+✅ Delete Transaction
+
+✅ Income Summary
+
+✅ Expense Summary
+
+✅ Balance Summary
+
+✅ Local Storage Persistence
+
 
 
 ```md

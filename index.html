@@ -1,63 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dark.css">
     <title>SpendSmart</title>
 </head>
 
 <body>
 
-    <h1>SpendSmart</h1>
+    <nav>
+        <div class="container">
+            <div class="logo"><svg class="w-[48px] h-[48px] text-gray-800 dark:text-white" aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 8H5m12 0a1 1 0 0 1 1 1v2.6M17 8l-4-4M5 8a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.6M5 8l4-4 4 4m6 4h-4a2 2 0 1 0 0 4h4a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1Z" />
+                </svg>
+                <h1>SpendSmart</h1>
+            </div>
+            <button class="theme-toggle"><svg class="w-[48px] h-[48px] text-gray-800 dark:text-white" aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 21a9 9 0 0 1-.5-17.986V3c-.354.966-.5 1.911-.5 3a9 9 0 0 0 9 9c.239 0 .254.018.488 0A9.004 9.004 0 0 1 12 21Z" />
+                </svg></button>
+        </div>
+    </nav>
+
+
+
+
+
+
+
     <section class="collect-data">
         <div class="container">
+            <h2 class="title">Add New Transaction</h2>
             <form id="transactionForm">
+                <ul class="data-inputs-wrap">
+                    <li><label for="spendDescription">Description</label>
+                        <input type="text" id="spendDescription" name="Description" placeholder="Describe Transaction"
+                            required>
+                    </li>
+                    <li><label for="spendAmount">Amount</label>
+                        <input type="number" id="spendAmount" name="Amount" placeholder="Enter the Amount" required>
+                    </li>
+                    <li>
+                        <label for="Type">Types</label>
+                        <select name="Type" id="amountType">
+                            <option value="Income">Income</option>
+                            <option value="Expense">Expense</option>
+                        </select>
+                    </li>
+                </ul>
 
-                <label for="spendDescription">Description</label>
-                <input type="text" id="spendDescription" name="Description" placeholder="Describe Transaction" required>
-
-                <label for="spendAmount">Amount</label>
-                <input type="number" id="spendAmount" name="Amount" placeholder="Enter the Amount" required>
-
-                <label for="Type">Types</label>
-                <select name="Type" id="amountType">
-                    <option value="Income">Income</option>
-                    <option value="Expense">Expense</option>
-                </select>
-
-                <button type="submit">
+                <button type="submit" class="cta">
                     Add Transaction
                 </button>
             </form>
         </div>
     </section>
-    <section class="show-data">
-        <div class="container">
-            <h2>Transactions</h2>
-            <div id="transactionList">No Transactions Yet</div>
-        </div>
-        <div class="summary">
 
-            <h3>
-                Income:
-                <span id="incomeAmount">₹0</span>
-            </h3>
+    <section class="summary-section">
+        <div class="container summary">
+            <h2>Summary</h2>
+            <div class="card-wrap">
+                <div class="summary-card income">
+                <div class="left">
+                    <div class="icon"><svg class="w-[48px] h-[48px] text-gray-800 dark:text-white" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M12 6v13m0-13 4 4m-4-4-4 4" />
+                    </svg></div>
+                </div>
+                <div class="right">
+                    <p>Total Income</p>
+                    <h3 id="incomeAmount">₹0</h3>
+                </div>
 
-            <h3>
-                Expense:
-                <span id="expenseAmount">₹0</span>
-            </h3>
+            </div>
 
-            <h3>
-                Balance:
-                <span id="balanceAmount">₹0</span>
-            </h3>
+            <div class="summary-card expense">
+                 <div class="left">
+                    <div class="icon"><svg class="w-[48px] h-[48px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 19V5m0 14-4-4m4 4 4-4"/>
+</svg></div>
+
+                </div>
+                <div class="right">
+                    <p>Expense</p>
+                    <h3 id="expenseAmount">₹0</h3>
+                </div>
+            </div>
+
+            <div class="summary-card balance">
+
+                <div class="left">
+                   <div class="icon"><svg class="w-[48px] h-[48px] text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8H5m12 0a1 1 0 0 1 1 1v2.6M17 8l-4-4M5 8a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.6M5 8l4-4 4 4m6 4h-4a2 2 0 1 0 0 4h4a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1Z"/>
+</svg></div>
+
+                </div>
+                <div class="right">
+                    <p>Balance</p>
+                    <h3 id="balanceAmount">₹0</h3>
+                </div>
+
+            </div>
+            </div>
 
         </div>
     </section>
+
+    <section class="show-data">
+        <div class="container">
+            <input type="text" id="searchInput" placeholder="Search transactions...">
+            <h2>Transactions</h2>
+            <div id="transactionList">No Transactions Yet</div>
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
     <script src="script/app.js"></script>
+    <script>
+        const toggleBtn = document.querySelector(".theme-toggle");
+
+        toggleBtn.addEventListener("click", () => {
+            console.log("Button clicked");
+
+            const current = document.documentElement.getAttribute("data-theme");
+
+            document.documentElement.setAttribute(
+                "data-theme",
+                current === "dark" ? "light" : "dark"
+            );
+
+            console.log(document.documentElement.getAttribute("data-theme"));
+        });
+    </script>
 </body>
 
 </html>
