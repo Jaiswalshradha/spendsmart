@@ -23,6 +23,8 @@ const balanceAmount = document.getElementById("balanceAmount");
 
 const searchInput = document.getElementById("searchInput");
 
+const filterType = document.getElementById("filterType");
+
 /* ==========================
    Storage Functions
 ========================== */
@@ -123,45 +125,62 @@ function renderTransactions() {
     transactionList.innerHTML = "";
 
     const searchTerm = searchInput.value.toLowerCase();
-    
-    transactions
-    
-    .filter(function(transaction){
-        return transaction.description
-        .toLowerCase()
-        .includes(searchTerm);
-    })
+    const selectedType = filterType.value;
 
-    .forEach(function (transaction, index) {
+    const filteredTransactions =
+        transactions
+            .filter(function (transaction) {
 
-        const transactionHTML = `
-            <div>
-                <span>${index + 1}</span>
+                if (selectedType === "All") {
+                    return true;
+                }
 
-                <h4>
-                    Description:
-                    ${transaction.description}
-                </h4>
+                return transaction.type === selectedType;
 
-                <p>
-                    Amount:
-                    ₹${transaction.amount}
-                </p>
+            })
+            .filter(function (transaction) {
 
-                <p>
-                    Transaction Type:
-                    ${transaction.type}
-                </p>
+                return transaction.description
+                    .toLowerCase()
+                    .includes(searchTerm);
 
-                <button
-                    onclick="deleteTransaction(${transaction.id})">
-                    Delete
-                </button>
-            </div>
-        `;
+            });
+    filteredTransactions.forEach(function (
+    transaction,
+    index
+) {
 
-        transactionList.innerHTML += transactionHTML;
-    });
+    const transactionHTML = `
+        <div>
+            <span>${index + 1}</span>
+
+            <h4>
+                Description:
+                ${transaction.description}
+            </h4>
+
+            <p>
+                Amount:
+                ₹${transaction.amount}
+            </p>
+
+            <p>
+                Transaction Type:
+                ${transaction.type}
+            </p>
+
+            <button
+                onclick="deleteTransaction(${transaction.id})">
+                Delete
+            </button>
+        </div>
+    `;
+
+    transactionList.innerHTML += transactionHTML;
+
+});
+
+
 }
 
 /* ==========================
@@ -207,8 +226,18 @@ transactionForm.addEventListener(
 // Listen For Typing
 searchInput.addEventListener(
     "input",
-    function(){
+    function () {
         renderTransactions();
+    }
+);
+
+//listen for select filter
+filterType.addEventListener(
+    "change",
+    function () {
+
+        renderTransactions();
+
     }
 );
 
