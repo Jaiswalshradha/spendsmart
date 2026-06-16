@@ -47,6 +47,21 @@
                             <option value="Expense">Expense</option>
                         </select>
                     </li>
+                    <li>
+                        <label for="category">Category</label>
+
+                        <select id="category">
+                            <option value="Salary">Salary</option>
+                            <option value="Food">Food</option>
+                            <option value="Rent">Rent</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Health">Health</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </li>
                 </ul>
 
                 <button type="submit" class="cta">
@@ -127,12 +142,25 @@
                 <input type="text" id="searchInput" placeholder="Search transactions...">
 
                 <select id="filterType">
-                    <option value="All">All</option>
+                    <option value="All">All Transactions</option>
                     <option value="Income">Income</option>
                     <option value="Expense">Expense</option>
                 </select>
+
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Rent">Rent</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
             </div>
-            
+
             <div id="transactionList">No Transactions Yet</div>
         </div>
 

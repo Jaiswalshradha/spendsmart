@@ -25,6 +25,9 @@ const searchInput = document.getElementById("searchInput");
 
 const filterType = document.getElementById("filterType");
 
+const categoryInput = document.getElementById("category");
+const categoryFilter = document.getElementById("categoryFilter");
+
 /* ==========================
    Storage Functions
 ========================== */
@@ -52,12 +55,13 @@ function loadTransactions() {
 ========================== */
 
 // Add a new transaction
-function addTransaction(description, amount, type) {
+function addTransaction(description, amount, type, category) {
     const transaction = {
         id: Date.now(),
         description,
         amount,
-        type
+        type,
+        category
     };
 
     transactions.push(transaction);
@@ -126,31 +130,44 @@ function renderTransactions() {
 
     const searchTerm = searchInput.value.toLowerCase();
     const selectedType = filterType.value;
+const selectedCategory = categoryFilter.value;
 
-    const filteredTransactions =
-        transactions
-            .filter(function (transaction) {
 
-                if (selectedType === "All") {
-                    return true;
-                }
-
-                return transaction.type === selectedType;
-
-            })
+    const filteredTransactions = transactions
+        //filter search
             .filter(function (transaction) {
 
                 return transaction.description
                     .toLowerCase()
                     .includes(searchTerm);
 
-            });
-    filteredTransactions.forEach(function (
-    transaction,
-    index
-) {
+            })
+            //type
+            .filter(function (transaction) {
 
-    const transactionHTML = `
+    if (selectedType === "All") {
+        return true;
+    }
+
+    return transaction.type === selectedType;
+
+})  
+
+            //filter category
+           .filter(function(transaction){
+
+    if(selectedCategory === "All"){
+        return true;
+    }
+
+    return transaction.category === selectedCategory;
+
+});
+
+
+    filteredTransactions.forEach(function (transaction,index) {
+
+        const transactionHTML = `
         <div>
             <span>${index + 1}</span>
 
@@ -168,6 +185,7 @@ function renderTransactions() {
                 Transaction Type:
                 ${transaction.type}
             </p>
+            <p>Category: ${transaction.category}</p>
 
             <button
                 onclick="deleteTransaction(${transaction.id})">
@@ -176,9 +194,9 @@ function renderTransactions() {
         </div>
     `;
 
-    transactionList.innerHTML += transactionHTML;
+        transactionList.innerHTML += transactionHTML;
 
-});
+    });
 
 
 }
@@ -191,6 +209,7 @@ function clearForm() {
     descriptionInput.value = "";
     amountInput.value = "";
     typeInput.value = "Income";
+    categoryInput.value = "Salary";
 }
 
 /* ==========================
@@ -213,10 +232,14 @@ transactionForm.addEventListener(
         const type =
             typeInput.value;
 
+        const category =
+            categoryInput.value;
+
         addTransaction(
             description,
             amount,
-            type
+            type,
+            category
         );
 
         clearForm();
@@ -232,14 +255,14 @@ searchInput.addEventListener(
 );
 
 //listen for select filter
-filterType.addEventListener(
-    "change",
-    function () {
-
+filterType.addEventListener("change", function () {
         renderTransactions();
-
     }
 );
+//listen for select category
+categoryFilter.addEventListener("change", function () {
+    renderTransactions();
+});
 
 /* ==========================
    App Initialization
