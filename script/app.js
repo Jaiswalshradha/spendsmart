@@ -130,62 +130,59 @@ function renderTransactions() {
 
     const searchTerm = searchInput.value.toLowerCase();
     const selectedType = filterType.value;
-const selectedCategory = categoryFilter.value;
+    const selectedCategory = categoryFilter.value;
 
 
     const filteredTransactions = transactions
         //filter search
-            .filter(function (transaction) {
+        .filter(function (transaction) {
 
-                return transaction.description
-                    .toLowerCase()
-                    .includes(searchTerm);
+            return transaction.description
+                .toLowerCase()
+                .includes(searchTerm);
 
-            })
-            //type
-            .filter(function (transaction) {
+        })
+        //type
+        .filter(function (transaction) {
 
-    if (selectedType === "All") {
-        return true;
-    }
+            if (selectedType === "All") {
+                return true;
+            }
 
-    return transaction.type === selectedType;
+            return transaction.type === selectedType;
 
-})  
+        })
 
-            //filter category
-           .filter(function(transaction){
+        //filter category
+        .filter(function (transaction) {
 
-    if(selectedCategory === "All"){
-        return true;
-    }
+            if (selectedCategory === "All") {
+                return true;
+            }
 
-    return transaction.category === selectedCategory;
+            return transaction.category === selectedCategory;
 
-});
+        });
 
 
-    filteredTransactions.forEach(function (transaction,index) {
+    filteredTransactions.forEach(function (transaction, index) {
 
         const transactionHTML = `
         <div>
             <span>${index + 1}</span>
 
             <h4>
-                Description:
                 ${transaction.description}
             </h4>
 
             <p>
-                Amount:
                 ₹${transaction.amount}
             </p>
 
             <p>
-                Transaction Type:
                 ${transaction.type}
             </p>
-            <p>Category: ${transaction.category}</p>
+            <p>${transaction.category}</p>
 
             <button
                 onclick="deleteTransaction(${transaction.id})">
@@ -256,8 +253,8 @@ searchInput.addEventListener(
 
 //listen for select filter
 filterType.addEventListener("change", function () {
-        renderTransactions();
-    }
+    renderTransactions();
+}
 );
 //listen for select category
 categoryFilter.addEventListener("change", function () {

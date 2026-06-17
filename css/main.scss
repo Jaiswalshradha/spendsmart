@@ -11,7 +11,7 @@
 :root {
   /* Colors */
   --color-primary: #2563eb;
-  --color-primary-dark: #1d4ed8;
+  --color-primary-dark: #1842b5;
 
   --color-text: #111827;
   --color-text-light: #6b7280;
@@ -35,7 +35,7 @@
   --fs-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
   --fs-sm: clamp(0.875rem, 0.84rem + 0.2vw, 1rem);
   --fs-base: clamp(1rem, 0.95rem + 0.25vw, 1.8rem);
-  --fs-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --fs-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.45rem);
   --fs-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
   --fs-2xl: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
   --fs-3xl: clamp(2.25rem, 1.9rem + 1.5vw, 3.5rem);
@@ -184,7 +184,7 @@ h6 {
 }
 
 p {
-  color: var(--color-text-light);
+  // color: var(--color-text-light);
   // max-width: 70ch;
   text-wrap: pretty;
 }
@@ -520,9 +520,62 @@ input, select{
         width: 30%;
       } 
       select{
-        width: 20%;
+        width: 30%;
       }
-      
+
     }
   }
+}
+
+
+.transaction-header,
+#transactionList > div {
+    display: grid;
+    grid-template-columns: 50px 2fr 1fr 1fr 1fr 100px;
+    align-items: center;
+    gap: 1rem;
+}
+
+.transaction-header {
+    background: var(--color-primary-dark);
+    color: #fff;
+    padding: 12px 16px;
+    font-weight: 600;
+    border-radius: 6px 6px 0 0;
+    margin-top: 3rem;
+
+    span {
+        margin: 0;
+        font-size: var(--fs-lg);
+    }
+}
+
+#transactionList {
+  
+    > div {
+        padding: 12px 16px;
+        border: 1px solid #ddd;
+        border-top: none;
+
+        &:nth-child(even) {
+            background: #f8f9fa;
+        }
+        h4{
+          font-weight: 400;
+        }
+ p {
+        margin: 0;
+        font-size: var(--fs-lg);
+    }
+
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            background: #dc3545;
+            color: white;
+            cursor: pointer;
+        }
+    }
 }
