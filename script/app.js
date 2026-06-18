@@ -28,6 +28,8 @@ const filterType = document.getElementById("filterType");
 const categoryInput = document.getElementById("category");
 const categoryFilter = document.getElementById("categoryFilter");
 
+const sortBy = document.getElementById("sortBy");
+
 /* ==========================
    Storage Functions
 ========================== */
@@ -164,6 +166,40 @@ function renderTransactions() {
 
         });
 
+    switch (sortBy.value) {
+
+        case "newest":
+            filteredTransactions.sort(function (a, b) {
+                return b.id - a.id;
+            });
+            break;
+        case "oldest":
+            filteredTransactions.sort(function (a, b) {
+                return a.id - b.id;
+            });
+            break;
+        case "high":
+            filteredTransactions.sort(function (a, b) {
+                return b.amount - a.amount;
+            });
+            break;
+        case "low":
+            filteredTransactions.sort(function (a, b) {
+                return a.amount - b.amount;
+            });
+            break;
+        case "az":
+            filteredTransactions.sort(function (a, b) {
+                return a.description.localeCompare(b.description);
+            });
+            break;
+        case "za":
+            filteredTransactions.sort(function(a,b){
+                return b.description.localeCompare(a.description);
+            })
+            break;
+
+    }
 
     filteredTransactions.forEach(function (transaction, index) {
 
@@ -258,6 +294,11 @@ filterType.addEventListener("change", function () {
 );
 //listen for select category
 categoryFilter.addEventListener("change", function () {
+    renderTransactions();
+});
+
+// listen for sort
+sortBy.addEventListener("change", function () {
     renderTransactions();
 });
 
