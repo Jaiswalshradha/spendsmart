@@ -4,12 +4,15 @@
 
 // Stores all transactions
 let transactions = [];
+let editingTransactionId = null; //null  → Adding mode , 105→ Editing transaction with id 105
 
 /* ==========================
    DOM Elements
 ========================== */
 
 const transactionForm = document.getElementById("transactionForm");
+
+const submitBtn = document.getElementById("submitBtn");
 
 const descriptionInput = document.getElementById("spendDescription");
 const amountInput = document.getElementById("spendAmount");
@@ -93,6 +96,22 @@ The callback should return:
 true  → keep item
 false → remove item
 */
+
+// edit function
+function editTransaction(id) {
+    const transaction = transactions.find(function (transaction) {
+        return transaction.id === id;
+    });
+
+    descriptionInput.value = transaction.description;
+    amountInput.value = transaction.amount;
+    typeInput.value = transaction.type;
+    categoryInput.value = transaction.category;
+
+    editingTransactionId = id;
+
+    submitBtn.innerText = "Update Transaction";
+}
 
 /* ==========================
    Summary Functions
@@ -194,7 +213,7 @@ function renderTransactions() {
             });
             break;
         case "za":
-            filteredTransactions.sort(function(a,b){
+            filteredTransactions.sort(function (a, b) {
                 return b.description.localeCompare(a.description);
             })
             break;
@@ -220,10 +239,9 @@ function renderTransactions() {
             </p>
             <p>${transaction.category}</p>
 
-            <button
-                onclick="deleteTransaction(${transaction.id})">
-                Delete
-            </button>
+           <button onclick="editTransaction(${transaction.id})">Edit</button>
+           <button onclick="deleteTransaction(${transaction.id})">Delete</button>
+
         </div>
     `;
 
@@ -252,30 +270,56 @@ function clearForm() {
 transactionForm.addEventListener(
     "submit",
     function (event) {
-
-        // Prevent page refresh
+// Prevent page refresh
         event.preventDefault();
 
-        const description =
-            descriptionInput.value;
+        const description = descriptionInput.value;
+        const amount = Number(amountInput.value);
+        const type = typeInput.value;
+        const category = categoryInput.value;
 
-        const amount =
-            Number(amountInput.value);
+        
 
-        const type =
-            typeInput.value;
+        if (editingTransactionId === null) {
 
-        const category =
-            categoryInput.value;
+            addTransaction(
+    description,
+    amount,
+    type,
+    category
+);
 
-        addTransaction(
-            description,
-            amount,
-            type,
-            category
-        );
+clearForm();
+        }
+        else {
 
-        clearForm();
+            // Update
+            const transaction = transactions.find(function (transaction) {
+
+                return transaction.id === editingTransactionId;
+
+            });
+
+            transaction.description = description;
+            transaction.amount = amount;
+            transaction.type = type;
+            transaction.category = category;
+
+            saveTransactions();
+
+            renderTransactions();
+
+            updateSummary();
+
+            editingTransactionId = null;
+
+            submitBtn.value = "Submit";
+
+            clearForm();
+
+        }
+
+
     }
 );
 
