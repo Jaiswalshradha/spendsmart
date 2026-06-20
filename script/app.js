@@ -33,6 +33,8 @@ const categoryFilter = document.getElementById("categoryFilter");
 
 const sortBy = document.getElementById("sortBy");
 
+const transactionFormSection = document.getElementById("transactionFormSection");
+
 /* ==========================
    Storage Functions
 ========================== */
@@ -111,6 +113,10 @@ function editTransaction(id) {
     editingTransactionId = id;
 
     submitBtn.innerText = "Update Transaction";
+
+    transactionFormSection.scrollIntoView({
+    behavior: "smooth"
+});
 }
 
 /* ==========================
