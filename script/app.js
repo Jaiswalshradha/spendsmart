@@ -57,6 +57,11 @@ function loadTransactions() {
     }
 }
 
+function refreshApp() {
+    saveTransactions();
+    renderTransactions();
+    updateSummary();
+}
 /* ==========================
    Transaction Functions
 ========================== */
@@ -73,9 +78,7 @@ function addTransaction(description, amount, type, category) {
 
     transactions.push(transaction);
 
-    saveTransactions();
-    renderTransactions();
-    updateSummary();
+   refreshApp();
 }
 
 // Delete a transaction
@@ -84,9 +87,7 @@ function deleteTransaction(id) {
         return transaction.id !== id;
     });
 
-    saveTransactions();
-    renderTransactions();
-    updateSummary();
+   refreshApp();
 }
 
 /*
@@ -311,11 +312,7 @@ clearForm();
             transaction.type = type;
             transaction.category = category;
 
-            saveTransactions();
-
-            renderTransactions();
-
-            updateSummary();
+            refreshApp();
 
             editingTransactionId = null;
 
