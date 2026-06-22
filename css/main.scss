@@ -38,7 +38,7 @@
   --fs-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.45rem);
   --fs-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
   --fs-2xl: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
-  --fs-3xl: clamp(2.25rem, 1.9rem + 1.5vw, 3.5rem);
+  --fs-3xl: clamp(2.2rem, 1.5rem + 1.5vw, 3.5rem);
   --fs-4xl: clamp(2.3rem, 2rem + 1.5vw, 4rem);
 
   /* Line Heights */
@@ -108,6 +108,9 @@ button,
 textarea,
 select {
   font: inherit;
+}
+select{
+  padding: 18px !important;
 }
 
 button {
@@ -353,8 +356,8 @@ nav {
 
       svg {
         color: var(--white);
-        width: 80px;
-        height: 80px;
+        width: clamp(2.25rem, 1.9rem + 1.5vw, 3.8rem);
+        height: clamp(2.25rem, 1.9rem + 1.5vw, 3.8rem);
         margin-right: 12px;
       }
     }
@@ -371,8 +374,8 @@ nav {
     justify-content: center;
 
     svg {
-      width: 40px;
-      height: 40px;
+      width: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+      height: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
     }
   }
 }
@@ -400,6 +403,10 @@ input, select{
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 2.5rem;
+      @media (max-width: 1680px) {
+        gap: 1.8rem;
+        
+      }
 
       li {
         label {
@@ -428,14 +435,14 @@ input, select{
     align-items: center;
     justify-content: space-between;
     border-radius: var(--border-radius-box);
-    padding: 4rem;
+    padding: clamp(2.3rem, 2rem + 1.5vw, 4rem);
     box-shadow: var(--box-shadow);
     .left {
       width: 25%;
 
       svg {
-        width: 100px;
-        height: 100px;
+        width: clamp(2rem, 0.9684rem + 4.4013vw, 6.25rem);
+        height: clamp(2rem, 0.9684rem + 4.4013vw, 6.25rem);
         padding: 20px 15px;
         border-radius: 100%;
         display: flex;
@@ -513,15 +520,11 @@ input, select{
     box-shadow: var(--box-shadow);
     padding: 4rem;
     .search-filter-wrap{
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
       justify-content: space-between;
       align-items: center;
-      input{
-        width: 30%;
-      } 
-      select{
-        width: 30%;
-      }
+      gap: 2rem;
 
     }
   }
@@ -531,7 +534,7 @@ input, select{
 .transaction-header,
 #transactionList > div {
     display: grid;
-    grid-template-columns: 50px 2fr 1fr 1fr 1fr 100px;
+    grid-template-columns: 45px 2fr 1fr 1fr 1fr 1fr 150px;
     align-items: center;
     gap: 1rem;
 }
